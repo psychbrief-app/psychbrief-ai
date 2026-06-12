@@ -292,18 +292,19 @@ return (
   />
 
   <p
-    style={{
-      margin: 0,
-      lineHeight: 1.3,
-      color: "#555",
-      fontSize: "90%",
-    }}
-  >
-    Curated and summarized clinical psychiatry
-    <br />
-    A mental health research intelligence source — continuously updated, elegantly delivered
-  </p>
-  <p
+  style={{
+    margin: 0,
+    lineHeight: 1.3,
+    color: "#555",
+    fontSize: "90%",
+  }}
+>
+  AI-curated psychiatry research source
+  <br />
+  Continuously updated evidence summaries from the clinical literature
+</p>
+
+<p
   style={{
     marginTop: 6,
     marginBottom: 0,
@@ -312,7 +313,7 @@ return (
     lineHeight: 1.4,
   }}
 >
-  Designed by <strong>C. Patrick, PhD</strong> ·{" "}
+  Created by <strong>C. Patrick, PhD</strong> ·{" "}
   <a
     href="mailto:cpatrick035@gmail.com"
     style={{ color: "#555", textDecoration: "none" }}
