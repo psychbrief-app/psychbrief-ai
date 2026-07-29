@@ -4,7 +4,7 @@ import { supabase } from "../lib/supabase";
 export default function Home() {
 
   // ---- DATA ----
-  const maxHomepageCards = 300;
+  const maxHomepageCards = 500;
   const maxArchiveCards = 200;
 
   const categoryIcons = {
