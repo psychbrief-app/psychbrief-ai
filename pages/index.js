@@ -299,8 +299,6 @@ return (
     fontSize: "90%",
   }}
 >
-  AI-curated psychiatry research source
-  <br />
   Continuously updated evidence summaries from the clinical literature
 </p>
 
