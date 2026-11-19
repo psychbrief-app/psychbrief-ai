@@ -4,7 +4,7 @@ import { supabase } from "../lib/supabase";
 export default function Home() {
 
   // ---- DATA ----
-  const maxHomepageCards = 500;
+  const maxHomepageCards = 1000;
   const maxArchiveCards = 200;
 
   const categoryIcons = {
@@ -299,7 +299,7 @@ return (
     fontSize: "90%",
   }}
 >
-  Continuously updated evidence summaries from the clinical literature
+  Evidence summaries from the clinical literature
 </p>
 
 <p
