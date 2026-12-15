@@ -5,7 +5,6 @@ export default function Home() {
 
   // ---- DATA ----
   const maxHomepageCards = 1000;
-  const maxArchiveCards = 200;
 
   const categoryIcons = {
     Mood: "☀️",
@@ -89,7 +88,6 @@ export default function Home() {
       ...(insight.key_findings || []),
     ].filter(Boolean)
   : [],
-        archive: s.archive,
       };
     });
   }, [studies, insightsByStudyId]);
@@ -99,7 +97,6 @@ export default function Home() {
   // ---- STATE ----
   const [activeCategory, setActiveCategory] = useState("All");
   const [searchTerm, setSearchTerm] = useState("");
-  const [showArchive, setShowArchive] = useState(false);
 
   // ---- HELPERS ----
   function formatAuthors(authors) {
@@ -168,7 +165,7 @@ function uiStudyTypeLabel(raw) {
     }
 
     return out;
-  }, [loading, hydratedStudies, activeCategory, searchTerm, showArchive]);
+  }, [loading, hydratedStudies, activeCategory, searchTerm]);
 
 function isHighSignal(study) {
   const insights = study.ai_insights || [];
@@ -186,7 +183,7 @@ function isHighSignal(study) {
 
   const displayed = filteredList
   .filter(isHighSignal)
-  .slice(0, showArchive ? maxArchiveCards : maxHomepageCards);
+  .slice(0, maxHomepageCards);
 
   // ---- STYLES (inline for now; we can later move to CSS modules or Tailwind) ----
   const styles = {
@@ -249,14 +246,6 @@ function isHighSignal(study) {
     cardHover: {
       transform: "translateY(-4px)",
       boxShadow: "0 6px 16px rgba(0,0,0,0.15)",
-    },
-    archiveSection: {
-      marginTop: "30px",
-      padding: "15px",
-      background: "#e5e7eb",
-      borderRadius: "10px",
-      textAlign: "center",
-      color: "#555",
     },
     footer: {
       textAlign: "center",
@@ -331,27 +320,6 @@ return (
     onChange={(e) => setSearchTerm(e.target.value)}
   />
 
-  <div style={{ marginTop: "5px", display: "flex", gap: "10px" }}>
-    <button
-      style={{
-        ...styles.filterBtn,
-        ...(showArchive ? {} : styles.filterBtnActive),
-      }}
-      onClick={() => setShowArchive(false)}
-    >
-      Main
-    </button>
-
-    <button
-      style={{
-        ...styles.filterBtn,
-        ...(showArchive ? styles.filterBtnActive : {}),
-      }}
-      onClick={() => setShowArchive(true)}
-    >
-      Archive
-    </button>
-  </div>
 </div>
 
 {/* CATEGORY FILTERS */}
@@ -492,10 +460,6 @@ const insights = [
   Showing high-signal clinical studies only
 </p>
 
-        {/* ARCHIVE SECTION */}
-        {showArchive && (
-          <div style={styles.archiveSection}>Archive section (up to 500 cards)</div>
-        )}
       </div>
 
       <footer style={styles.footer}>
