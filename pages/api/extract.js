@@ -318,7 +318,8 @@ Return ONLY valid JSON.
 `;
 
     const completion = await client.chat.completions.create({
-      model: "gpt-4o-mini",
+      model: "gpt-6-luna",
+      reasoning_effort: "none",
       messages: [
         { role: "system", content: systemPrompt },
         { role: "user", content: abstract },
@@ -574,6 +575,7 @@ extracted.key_findings = findings;
 if (Array.isArray(extracted.key_findings)) {
   extracted.key_findings = extracted.key_findings.map(sentenceCaseBullet);
 }
+
 /* 1️⃣ Insert into studies FIRST */
 const { data: studyRows, error: studyError } = await supabase
   .from("studies")

@@ -28,12 +28,13 @@ Answer ONLY with valid JSON:
 `;
 
     const completion = await openai.chat.completions.create({
-      model: "gpt-4o-mini",
+      model: "gpt-6-luna",
+      reasoning_effort: "none",
       messages: [
         { role: "system", content: systemPrompt },
         { role: "user", content: abstract }
       ],
-      temperature: 0,
+      response_format: { type: "json_object" },
     });
 
     const result = JSON.parse(completion.choices[0].message.content);

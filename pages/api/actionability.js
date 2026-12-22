@@ -34,7 +34,8 @@ Return ONLY valid JSON:
 `;
 
     const completion = await client.chat.completions.create({
-      model: "gpt-4o-mini",
+      model: "gpt-6-luna",
+      reasoning_effort: "none",
       messages: [
         { role: "system", content: prompt },
         { role: "user", content: abstract },
